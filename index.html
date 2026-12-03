@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curioustorian Tools</title>
+<meta name="description" content="Small free helpers for Mac and Claude Code users, from the Curioustorian.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f6,#0f1716);--card:light-dark(#fff,#16211f);--ink:light-dark(#14211f,#e6efec);--mute:light-dark(#51615d,#9fb1ac);--line:light-dark(#d9e3e0,#26332f);--accent:light-dark(#0f6b5c,#5fd0b8);--code:light-dark(#eef3f1,#0b1211)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:clamp(28px,6vw,72px) 16px}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;margin:0 0 .3em;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:28px}
+.lede{font-size:19px;color:var(--mute);max-width:60ch;margin:0 0 36px}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,4vw,32px);margin:0 0 22px}
+.for{font-size:14px;font-weight:600;color:var(--accent);margin:0 0 6px}
+.tool p{margin:.4em 0 1em}
+ol{padding-left:1.3em;margin:.4em 0 1em}li{margin:.2em 0}
+.cmd{display:flex;gap:8px;align-items:stretch;margin:.4em 0 1em}
+.cmd code{flex:1;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:14px/1.45 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:0;background:var(--accent);color:light-dark(#fff,#08201b);cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+a{color:var(--accent)}
+.more{font-size:15px;color:var(--mute)}
+.tea{text-align:center;margin-top:40px;font-size:18px}
+.tea a{display:inline-block;margin-top:8px;padding:12px 22px;border-radius:99px;background:var(--accent);color:light-dark(#fff,#08201b);text-decoration:none;font-weight:600}
+footer{text-align:center;font-size:14px;color:var(--mute);margin-top:36px}
+@media(max-width:520px){.cmd{flex-direction:column}button{width:100%}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>Curioustorian Tools</h1>
+<p class="lede">Small, free fixes for everyday annoyances, built while making the Curioustorian. Each one is a few dozen lines you can read for yourself. No accounts, no tracking, no catch.</p>
+
+<section class="tool" id="typing-guard">
+<p class="for">For Mac laptops</p>
+<h2>Typing Guard</h2>
+<p>Stops your palm from moving the cursor while you type. When you press a key, clicks from the trackpad are ignored for the next 0.6 seconds, so a brushed trackpad can't drop your words in the wrong place. macOS has no setting for this; now it does.</p>
+<p><b>Install:</b> open the Terminal app (Applications &gt; Utilities), paste this line, press Return:</p>
+<div class="cmd"><code id="tg">curl -fsSL https://curioustorian.github.io/tools/install-typing-guard.sh | bash</code><button data-copy="tg">Copy</button></div>
+<p>Then turn on Typing Guard when System Settings opens (Privacy &amp; Security &gt; Accessibility, or Device Control and Data Access on macOS 27). It starts by itself from then on.</p>
+<p class="more"><a href="https://github.com/Curioustorian/tools/tree/main/typing-guard#readme">Full instructions, timing setting and uninstall</a></p>
+</section>
+
+<section class="tool" id="chat-health">
+<p class="for">For Claude Code users</p>
+<h2>Chat Health</h2>
+<p>Long Claude chats quietly get expensive: every message re-reads the whole history. Chat Health has Claude tell you, once, when a chat has grown heavy enough that starting fresh is cheaper, and offer to move a new subject into its own chat.</p>
+<p><b>Install:</b> paste this into Claude Code:</p>
+<div class="cmd"><code id="ch">Install the chat-health plugin from https://github.com/Curioustorian/tools for me</code><button data-copy="ch">Copy</button></div>
+<p class="more">Or type <code>/plugin marketplace add Curioustorian/tools</code> then <code>/plugin install chat-health@curioustorian</code>. <a href="https://github.com/Curioustorian/tools/tree/main/chat-health#readme">Settings and details</a></p>
+</section>
+
+<div class="tea">
+<p>Free to use and share. If one saved you a headache:</p>
+<a href="https://ko-fi.com/curioustorian">Buy me a cup of tea</a>
+</div>
+<footer>Made by the <a href="https://www.curioustorian.com">Curioustorian</a>, a newsletter about local history and photo puzzles. Source on <a href="https://github.com/Curioustorian/tools">GitHub</a>.</footer>
+</main>
+<script>{
+for(const b of document.querySelectorAll('button[data-copy]')){
+  b.addEventListener('click',async()=>{
+    const t=document.getElementById(b.dataset.copy).textContent;
+    try{await navigator.clipboard.writeText(t);b.textContent='Copied';}catch(e){b.textContent='Select and copy';}
+    setTimeout(()=>{b.textContent='Copy'},2000);
+  });
+}
+}</script>
+</body>
+</html>

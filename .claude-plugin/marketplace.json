@@ -1,0 +1,15 @@
+{
+  "name": "curioustorian",
+  "description": "Small free helpers for Mac and Claude Code users, from the Curioustorian.",
+  "owner": {
+    "name": "Curioustorian",
+    "url": "https://github.com/Curioustorian"
+  },
+  "plugins": [
+    {
+      "name": "chat-health",
+      "source": "./chat-health",
+      "description": "Warns when a chat has grown heavy enough that starting fresh is cheaper, and offers to split off a new subject into its own chat."
+    }
+  ]
+}

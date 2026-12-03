@@ -1,0 +1,18 @@
+{
+  "name": "chat-health",
+  "version": "1.0.0",
+  "description": "Warns when a chat has grown heavy enough that starting fresh is cheaper, and offers to split off a new subject into its own chat.",
+  "author": {
+    "name": "Curioustorian",
+    "url": "https://github.com/Curioustorian"
+  },
+  "license": "MIT",
+  "keywords": [
+    "hooks",
+    "context",
+    "cost",
+    "sessions"
+  ],
+  "homepage": "https://curioustorian.github.io/tools/",
+  "repository": "https://github.com/Curioustorian/tools"
+}
